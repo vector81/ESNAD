@@ -4,17 +4,18 @@ import { Link, MemoryRouter, Route, Routes, useLocation, useNavigate, useParams 
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { geoGraticule, geoOrthographic, geoPath } from "d3-geo";
 import katex from "katex";
-// src/lib/publicAuth.ts
+//#region src/lib/publicAuth.ts
 var auth = null;
 var ready = null;
 function loadPublicAuth() {
-	ready ??= import("./firebase-0q7o8ehP.js").then((module) => {
+	ready ??= import("./firebase-CDYWQsgv.js").then((module) => {
 		auth = module.auth;
 		return auth;
 	});
 	return ready;
 }
-// src/lib/firebaseConfig.ts
+//#endregion
+//#region src/lib/firebaseConfig.ts
 var firebaseConfig = {
 	apiKey: void 0,
 	authDomain: void 0,
@@ -25,7 +26,8 @@ var firebaseConfig = {
 	measurementId: void 0
 };
 var isFirebaseConfigured = Object.values(firebaseConfig).every(Boolean);
-// src/contexts/PublicSessionContext.tsx
+//#endregion
+//#region src/contexts/PublicSessionContext.tsx
 var DEMO_USER_STORAGE_KEY = "esnad_demo_public_user";
 var PublicSessionContext = createContext(void 0);
 function emptyLibrarySnapshot() {
@@ -63,9 +65,8 @@ function PublicSessionProvider({ children }) {
 	const [library, setLibrary] = useState(() => emptyLibrarySnapshot());
 	const [loading, setLoading] = useState(() => Boolean(isFirebaseConfigured));
 	const refreshLibrary = useCallback(async () => {
-		const { getLibrarySnapshot } = await import("./library-Ckg0wIN0.js");
-		const snapshot = user ? await getLibrarySnapshot(user) : emptyLibrarySnapshot();
-		setLibrary(snapshot);
+		const { getLibrarySnapshot } = await import("./library-Cx5LdTvZ.js");
+		setLibrary(user ? await getLibrarySnapshot(user) : emptyLibrarySnapshot());
 	}, [user]);
 	useEffect(() => {
 		if (!isFirebaseConfigured) return;
@@ -106,7 +107,7 @@ function PublicSessionProvider({ children }) {
 	useEffect(() => {
 		if (!user) return void 0;
 		let cancelled = false;
-		import("./library-Ckg0wIN0.js").then(({ getLibrarySnapshot }) => getLibrarySnapshot(user)).then((snapshot) => {
+		import("./library-Cx5LdTvZ.js").then(({ getLibrarySnapshot }) => getLibrarySnapshot(user)).then((snapshot) => {
 			if (!cancelled) setLibrary(snapshot);
 		}).catch(() => {
 			if (!cancelled) setLibrary(emptyLibrarySnapshot());
@@ -128,8 +129,7 @@ function PublicSessionProvider({ children }) {
 		}
 		const [instance, { signInWithEmailAndPassword }] = await Promise.all([loadPublicAuth(), import("firebase/auth")]);
 		if (!instance) throw new Error("تعذر تحميل تسجيل الدخول.");
-		const credentials = await signInWithEmailAndPassword(instance, email, password);
-		setUser(mapFirebaseUser(credentials.user));
+		setUser(mapFirebaseUser((await signInWithEmailAndPassword(instance, email, password)).user));
 	}, []);
 	const registerUser = useCallback(async (name, email, password) => {
 		if (!isFirebaseConfigured) {
@@ -187,11 +187,13 @@ function usePublicSession() {
 	if (!context) throw new Error("usePublicSession must be used inside PublicSessionProvider");
 	return context;
 }
-// src/lib/cleanAuthor.js
+//#endregion
+//#region src/lib/cleanAuthor.js
 function cleanAuthor(value) {
 	return String(value || "").replace(/(?:\s*\[[0-9٠-٩۰-۹]+\])+\s*$/u, "").trim();
 }
-// src/lib/publicationIdMap.ts
+//#endregion
+//#region src/lib/publicationIdMap.ts
 var PUBLICATION_ID_MAP = {
 	"5143394": "0c4524af-b0c3-4677-98d6-afd0784505e8",
 	"3938615": "0d9cec73-34ce-40f7-9810-bc00fd37e761",
@@ -217,7 +219,8 @@ var PUBLICATION_ID_MAP = {
 	"2728521": "e532cf7f-92fb-4b7a-a0b9-95ea2ca1496d",
 	"8866951": "f6c73482-7e7f-40e4-a28e-86269793456d"
 };
-// src/lib/publications.ts
+//#endregion
+//#region src/lib/publications.ts
 var PUBLICATION_CATEGORIES = [
 	{
 		id: "studies",
@@ -484,7 +487,7 @@ function filterPublication(publication, filters) {
 	return matchesSearch(publication, filters.search ?? "");
 }
 async function listPublishedPublicationsFromFirestore() {
-	const { db } = await import("./firebase-0q7o8ehP.js");
+	const { db } = await import("./firebase-CDYWQsgv.js");
 	const { collection, getDocs, query, where } = await import("firebase/firestore");
 	await loadTransliteration();
 	if (!db || !isFirebaseConfigured) return sortByPublished(readLocalPublications()).filter(isPublicationPublic);
@@ -579,7 +582,7 @@ async function listPublications(filters = {}) {
 	return (await listPublishedPublicationsFromFirestore()).filter((item) => filterPublication(item, filters));
 }
 async function getPublishedPublicationDocumentById(id) {
-	const { db } = await import("./firebase-0q7o8ehP.js");
+	const { db } = await import("./firebase-CDYWQsgv.js");
 	const { doc, getDoc } = await import("firebase/firestore");
 	await loadTransliteration();
 	if (!db) return null;
@@ -617,7 +620,7 @@ async function getPublicationBySlug(slug) {
 	return getPublicationBySlugFromFirestore(trimmedSlug);
 }
 async function getPublicationBySlugFromFirestore(trimmedSlug) {
-	const { db, logFirebaseDebug } = await import("./firebase-0q7o8ehP.js");
+	const { db, logFirebaseDebug } = await import("./firebase-CDYWQsgv.js");
 	const { collection, getDocs, query, where } = await import("firebase/firestore");
 	await loadTransliteration();
 	if (!db) return null;
@@ -662,7 +665,8 @@ async function getPublicationBySlugFromFirestore(trimmedSlug) {
 		throw error;
 	}
 }
-// src/lib/analytics.ts
+//#endregion
+//#region src/lib/analytics.ts
 var POSTHOG_TOKEN = void 0;
 var POSTHOG_HOST = "https://us.i.posthog.com";
 var isPostHogEnabled = Boolean(POSTHOG_TOKEN);
@@ -800,7 +804,8 @@ function trackPublicationReadTime(publication, language, readingSeconds, maxScro
 	});
 }
 startPostHog();
-// src/components/public/CookieConsentBanner.tsx
+//#endregion
+//#region src/components/public/CookieConsentBanner.tsx
 function CookieConsentBanner() {
 	const location = useLocation();
 	const [status, setStatus] = useState(() => getAnalyticsConsentStatus());
@@ -843,7 +848,8 @@ function CookieConsentBanner() {
 		})
 	});
 }
-// src/lib/articleCoverFallbacks.js
+//#endregion
+//#region src/lib/articleCoverFallbacks.js
 var ARTICLE_COVER_FALLBACKS = {
 	"01899275-a950-45b7-922a-0e71a5e35b7a": "/assets/article-covers/01899275-a950-45b7-922a-0e71a5e35b7a.png",
 	"fd7a55a3-7964-4c9f-82c5-2a741e3e278d": "/assets/article-covers/fd7a55a3-7964-4c9f-82c5-2a741e3e278d.png",
@@ -861,7 +867,8 @@ var ARTICLE_COVER_FALLBACKS = {
 	"c668f12a-49f3-4548-8672-d7f02f26f558": "/assets/article-covers/c668f12a-49f3-4548-8672-d7f02f26f558.png",
 	"b1c54007-f429-49c0-a19f-0e4fc10ce12a": "/assets/article-covers/b1c54007-f429-49c0-a19f-0e4fc10ce12a.png"
 };
-// src/lib/cleanAbstract.js
+//#endregion
+//#region src/lib/cleanAbstract.js
 function cleanAbstract(value) {
 	let text = String(value || "").trim();
 	text = text.replace(/^[\p{L}\p{M}.\s]{1,60}\/\s*/u, "");
@@ -884,7 +891,8 @@ function cleanAbstract(value) {
 		en: lines.slice(split).join("\n").trim()
 	};
 }
-// src/lib/seoMetadata.js
+//#endregion
+//#region src/lib/seoMetadata.js
 var HOME_DESCRIPTION = "مركز إسناد للدراسات والأبحاث، المعروف أيضاً باسم مركز اسناد: مكتبة عربية للدراسات السياسية والقانونية والمقالات والكتب.";
 var LIBRARY_TITLE_AR = "مكتبة إسناد البحثية: دراسات وأوراق بحثية";
 var LIBRARY_HEADING_AR = "مكتبة إسناد البحثية";
@@ -994,6 +1002,49 @@ var PUBLICATION_SEO = {
 			["ما شرط يائير لابيد لدعم زيادة موازنة الجيش؟", "في لقاء 14 أيلول/سبتمبر 2026 طلب بنيامين نتنياهو دعمًا لإعادة فتح قانون الموازنة وتحويل أموال إضافية إلى المؤسسة الأمنية، فأعلن يائير لابيد أنه سيؤيد تمويل الجيش بشرط ألا يكون المصدر زيادة الضرائب على الطبقة الوسطى وجنود الاحتياط، وأن يبدأ الاقتطاع من الأموال الائتلافية والمخصصات المرتبطة بالقطاع الحريدي، وهي أموال تقدّر بنحو 5 إلى 6 مليارات شيكل فقط."],
 			["كيف يرفع الاحتياط وعدم تجنيد الحريديم كلفة الحرب؟", "يقدّر بنك إسرائيل الكلفة الاقتصادية لشهر واحد من خدمة جندي الاحتياط بنحو 38 ألف شيكل، ويرى أن زيادة التجنيد السنوي للحريديم بنحو 7,500 رجل، بما يضيف قرابة 20 ألف جندي نظامي، قد تخفض الكلفة الاقتصادية السنوية بما لا يقل عن 9 مليارات شيكل (نحو 3 مليارات دولار أو 0.4% من الناتج). كما غاب نحو 28 ألف عامل في التكنولوجيا العالية (7% من العاملين فيها) عن العمل في الربع الأخير من 2023 بسبب الاحتياط."],
 			["هل تستطيع الولايات المتحدة أو دول الخليج تغطية فجوة تمويل الجيش الإسرائيلي؟", "ليس بسهولة بحسب الدراسة. تضع مذكرة التفاهم الأميركية للفترة 2019-2028 إطارًا قدره 38 مليار دولار (3.3 مليارات سنويًا للتمويل العسكري الخارجي و500 مليون لبرامج الدفاع الصاروخي)، لكن واشنطن تدفع ثمن حرب مباشرة وتواجه اختناقات في المخزون، والسعودية تعمل بعجز، ودول الخليج تواجه تهديدات للممرات ومنها هرمز وباب المندب. لذلك يبقى تقاسم الأعباء ممكنًا، لكنه يعيد توزيع الكلفة ولا يلغيها."]
+		]
+	},
+	"5171944": {
+		title: "سعدون حمادة وتاريخ الشيعة في لبنان ومعركة عنجر | إسناد",
+		description: "المؤرخ سعدون حمادة (توفي 2025) وثّق بـ845 وثيقة تاريخ الشيعة في لبنان، وإحصاء 1686 العثماني، وثورة 1685، وحقيقة معركة عنجر بين الحرافشة وفخر الدين.",
+		seoUpdatedAt: "2026-12-20T00:00:00.000Z",
+		about: [
+			"سعدون حمادة",
+			"تاريخ الشيعة في لبنان",
+			"معركة عنجر",
+			"فخر الدين المعني الثاني",
+			"الأمراء الحرافشة",
+			"دفتر النفوس العثماني 1686",
+			"ثورة 1685 في جبل لبنان"
+		],
+		faq: [
+			["من هو المؤرخ سعدون حمادة؟", "سعدون حمادة مؤرخ أكاديمي لبناني وُلد في الهرمل وتوفي في 1 أيلول/سبتمبر 2025 عن عمر ناهز 82 عامًا. درس التاريخ والقانون الدولي في جامعة السوربون في فرنسا ونال شهادتي دكتوراه، وكرّس مشروعه لإعادة قراءة تاريخ لبنان استنادًا إلى الوثائق الأصلية."],
+			["ما أبرز الوثائق والأرشيفات التي استند إليها سعدون حمادة؟", "جمع حمادة نحو 845 وثيقة من دفاتر النفوس والفرمانات العثمانية في إسطنبول، وتقارير القناصل الأوروبيين في مكتبات أوروبا، ومخطوطات الأديرة والكنائس المحفوظة في بكركي والدوائر المارونية."],
+			["ماذا يكشف دفتر النفوس العثماني لعام 1686 في أبحاث سعدون حمادة؟", "بحسب دفتر النفوس العثماني لعام 1686 الذي أورده حمادة، بلغ عدد السكان 256,746 نسمة، بينهم 98 ألف شيعي (38%)، و76 ألف سني (30%)، و44 ألف مسيحي (18%)، و35 ألف درزي (13%)."],
+			["ما هي ثورة 1685 و«جمهورية العصاة الحرة» التي وثّقها حمادة؟", "وثّق حمادة ثورة عام 1685 التي انطلقت من جبل لبنان (بلاد سرحان) بقيادة سرحان وامتدت إلى جبل عامل والبقاع ضد السلطة العثمانية حتى عام 1710، وأنتجت تجربة حكم ذاتي وامتناع عن دفع الضرائب عُرفت باسم «جمهورية العصاة الحرة» حتى الحملة العثمانية عام 1760."],
+			["ما حقيقة معركة عنجر ودور فخر الدين بحسب وثائق سعدون حمادة؟", "استنادًا إلى وثائق عثمانية وتقارير قناصل فرنسيين، أثبت حمادة أن معركة عنجر لم تكن مواجهة بين فخر الدين الكبير والعثمانيين كما في الرواية الكلاسيكية، بل بين العثمانيين والأمراء الحرافشة بقيادة الأمير منذر الحرفوش، وأن فخر الدين قاتل إلى جانب العثمانيين."],
+			["ما أشهر مؤلفات سعدون حمادة وما الجوائز التي نالها؟", "أبرز مؤلفاته كتاب «تاريخ الشيعة في لبنان» في مجلدين، وقد نال به «الجائزة العالمية للكتاب» في طهران عام 2015 بوصفه العمل العربي الوحيد الفائز آنذاك، كما نشرت جامعة يال الأميركية إنجازه."]
+		]
+	},
+	"3697624": {
+		title: "الاتفاقيات الإبراهيمية: خطاب التعايش ومشاريع الهيمنة | إسناد",
+		description: "دراسة تحليلية في الاتفاقيات الإبراهيمية (2020): كيف يُوظّف الخطاب الإبراهيمي الرموز الدينية لإعادة تشكيل الهوية والتحالفات والهيمنة في الشرق الأوسط.",
+		seoUpdatedAt: "2026-12-20T00:00:00.000Z",
+		about: [
+			"الاتفاقيات الإبراهيمية",
+			"تحليل الخطاب النقدي",
+			"التطبيع العربي الإسرائيلي",
+			"الهوية العربية والإسلامية",
+			"الهيمنة الرمزية",
+			"الشرق الأوسط"
+		],
+		faq: [
+			["ما الخلاصة الرئيسية لدراسة إسناد حول الاتفاقيات الإبراهيمية؟", "تخلص الدراسة إلى أن الاتفاقيات الإبراهيمية الموقّعة عام 2020 ليست مشروعًا دينيًا لحوار الأديان، بل مشروع سياسي برمزية دينية يُستخدم لتبرير إعادة تشكيل التحالفات الإقليمية ودمج إسرائيل في الشرق الأوسط ضمن منظومة هيمنة رمزية."],
+			["ما الفرق بين الإبراهيمية القرآنية والإبراهيمية السياسية الحديثة بحسب الدراسة؟", "تميّز الدراسة بين الإبراهيمية القرآنية بوصفها رسالة توحيد وتحرر إنساني من الطغيان، وبين الإبراهيمية السياسية الحديثة بوصفها إطارًا رمزيًا يدعو إلى الطاعة والامتثال ودمج المنطقة في النظام العالمي النيوليبرالي بلغة دينية مسالمة."],
+			["كيف يوظّف الخطاب الإبراهيمي الرموز الدينية في السياسة؟", "وفق تحليل الخطاب النقدي، ينتزع الخطاب الإبراهيمي مفردات مثل «الإيمان المشترك» و«البيت الإبراهيمي» و«أبناء إبراهيم» من سياقها العقدي التوحيدي، ليحوّلها إلى أداة لغوية ضمن ما يسميه فيركلاف (Fairclough) «الإنتاج الأيديولوجي للمعنى»."],
+			["ما المقصود بالازدواج الدلالي في خطاب الاتفاقيات الإبراهيمية؟", "توضح الدراسة أن الخطاب المعلن يروّج للتفاهم والتسامح والسلام الاقتصادي، بينما يخفي في عمقه إعادة ترتيب موازين القوى الإقليمية بما يضمن تفوق إسرائيل ويحتوي العالم العربي، ليقدّم الهيمنة الناعمة في صورة خطاب سلام."],
+			["كيف يؤثر المشروع الإبراهيمي في الهوية العربية والإسلامية؟", "ترى الدراسة أن المشروع يسعى إلى استبدال الانتماء العقدي والقومي بهوية «الإنسان الإبراهيمي» الكونية الخاضعة لمنطق السوق والعولمة، مما يؤدي إلى تذويب الهويات المقاومة وإفراغ الرموز الإيمانية من قداستها."],
+			["ما أبرز توصيات الدراسة لمواجهة الخطاب الإبراهيمي؟", "توصي الدراسة بإنتاج خطاب عربي وإسلامي بديل حول التعايش والحوار يستند إلى التوحيد والعدالة والكرامة، وإنشاء مراكز بحثية متخصصة في تحليل الخطاب الدولي، وتعزيز التعاون بين علماء الدين والعلوم الاجتماعية، والتحذير من علمنة الرموز الدينية."]
 		]
 	},
 	"7230859": {
@@ -1126,13 +1177,13 @@ function normalize(text) {
 	return String(text || "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/[\u064b-\u065f\u0670\u0640]/g, "").toLowerCase();
 }
 var topicPatterns = [
-	/لبنان|لبناني|سلاح|مقاوم|مسيرات|رماة|نعيم قاسم/,
-	/اسراييل|اسرائيل|ايران|حرب|عدوان|سنتكوم|اباده|تجريم الصمت|هيمنه/,
+	/لبنان|لبناني|سلاح|مقاوم|مسيرات|رماة|نعيم قاسم|حرافش|عنجر|شيعه|هرمل/,
+	/اسراييل|اسرائيل|ايران|حرب|عدوان|سنتكوم|اباده|تجريم الصمت|هيمنه|تطبيع/,
 	/دين|ديني|كنيس|كاثوليك|لاهوت|يهود|ابراهيم|حج|خامني|خامنئي|قيم/,
 	/قياد|ثقه|نفسي|نرجسي|كذب|وعي/,
 	/تعليم|امتحان|تقييم/,
 	/مطر|هطول|سحب/,
-	/يمن|سعود|قطر|عراق|سوري|واشنطن|خليج|اردن/
+	/يمن|سعود|قطر|عراق|سوري|واشنطن|خليج|اردن|صدر|صدري|مقتدائ|جرف الصخر|مالكي|سلطه|مشروعيه/
 ];
 function relatedPublications(pub, items, limit = 4) {
 	const text = normalize(`${pub.title_ar} ${pub.topic_ar || ""}`);
@@ -1145,7 +1196,8 @@ function relatedPublications(pub, items, limit = 4) {
 		};
 	}).filter((entry) => entry.score > 1).sort((a, b) => b.score - a.score || String(b.item.published_at).localeCompare(String(a.item.published_at))).slice(0, limit).map((entry) => entry.item);
 }
-// src/lib/structuredData.js
+//#endregion
+//#region src/lib/structuredData.js
 var SEO_SITE_URL = "https://esnads.net";
 var SEO_SITE_NAME = "مركز إسناد للدراسات والأبحاث";
 var SEO_ALTERNATE_NAMES = [
@@ -1231,7 +1283,8 @@ function createArticleStructuredData(pub, { url, image = getPublicationImage(pub
 function serializeStructuredData(data) {
 	return JSON.stringify(data).replace(/</g, "\\u003c");
 }
-// src/hooks/usePageMeta.ts
+//#endregion
+//#region src/hooks/usePageMeta.ts
 var SITE_NAME = "إسناد";
 var SITE_URL = "https://esnads.net";
 var DEFAULT_TITLE_AR = "مركز إسناد للدراسات والأبحاث";
@@ -1342,7 +1395,8 @@ function usePageMeta(language, meta) {
 		hasMeta
 	]);
 }
-// src/components/ui/wireframe-dotted-globe.tsx
+//#endregion
+//#region src/components/ui/wireframe-dotted-globe.tsx
 var COUNTRIES_DATA_URL = "/data/countries.json";
 var DEFAULT_RED_COUNTRIES = [
 	"Algeria",
@@ -1474,8 +1528,7 @@ function WireframeDottedGlobe({ size = 144, className = "", spinDurationMs = 140
 			const step = (now) => {
 				if (disposed) return;
 				const t = Math.min(1, (now - start) / spinDurationMs);
-				const eased = t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-				rotation[0] = startLambda + 360 * eased;
+				rotation[0] = startLambda + 360 * (t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 				if (t < 1) {
 					applyRotation();
 					frame = requestAnimationFrame(step);
@@ -1591,7 +1644,8 @@ function WireframeDottedGlobe({ size = 144, className = "", spinDurationMs = 140
 		})
 	});
 }
-// src/lib/navigation.ts
+//#endregion
+//#region src/lib/navigation.ts
 function buildLocalizedPath(language, path) {
 	if (language === "ar") return path;
 	if (path === "/") return "/en";
@@ -1600,7 +1654,8 @@ function buildLocalizedPath(language, path) {
 function buildPublicationPath(publication, language) {
 	return buildLocalizedPath(language, `${publication.kind === "book" ? "/books" : "/library"}/${getShareSlug(publication)}`);
 }
-// src/components/public/PublicSiteShell.tsx
+//#endregion
+//#region src/components/public/PublicSiteShell.tsx
 function getNavItems(language) {
 	return [
 		{
@@ -1684,9 +1739,8 @@ function PublicSiteShell({ language, children, noindex = false }) {
 							className: "nav",
 							children: navItems.map((item) => {
 								const href = buildLocalizedPath(language, item.path);
-								const active = href === buildLocalizedPath(language, "/") ? location.pathname === href : location.pathname === href || location.pathname.startsWith(`${href}/`);
 								return /* @__PURE__ */ jsx(Link, {
-									className: `nav__link${active ? " nav__link--active" : ""}`,
+									className: `nav__link${(href === buildLocalizedPath(language, "/") ? location.pathname === href : location.pathname === href || location.pathname.startsWith(`${href}/`)) ? " nav__link--active" : ""}`,
 									to: href,
 									children: item.label
 								}, item.path);
@@ -1755,9 +1809,8 @@ function PublicSiteShell({ language, children, noindex = false }) {
 					className: "mobile-drawer__nav",
 					children: navItems.map((item) => {
 						const href = buildLocalizedPath(language, item.path);
-						const active = href === buildLocalizedPath(language, "/") ? location.pathname === href : location.pathname === href || location.pathname.startsWith(`${href}/`);
 						return /* @__PURE__ */ jsx(Link, {
-							className: `mobile-drawer__link${active ? " mobile-drawer__link--active" : ""}`,
+							className: `mobile-drawer__link${(href === buildLocalizedPath(language, "/") ? location.pathname === href : location.pathname === href || location.pathname.startsWith(`${href}/`)) ? " mobile-drawer__link--active" : ""}`,
 							onClick: () => setMobileNavOpen(false),
 							to: href,
 							children: item.label
@@ -1829,7 +1882,8 @@ function PublicSiteShell({ language, children, noindex = false }) {
 		]
 	});
 }
-// src/lib/cloudinary.ts
+//#endregion
+//#region src/lib/cloudinary.ts
 function sanitizeEnvValue(value) {
 	const normalized = value?.trim() ?? "";
 	if (!normalized) return "";
@@ -1860,7 +1914,8 @@ function optimizeCloudinaryUrl(url, options = {}) {
 	if (width) parts.push(`w_${width}`, "c_limit");
 	return url.replace("/image/upload/", `/image/upload/${parts.join(",")}/`);
 }
-// src/components/public/PublicationCard.tsx
+//#endregion
+//#region src/components/public/PublicationCard.tsx
 function getPublicationPath(publication, language) {
 	return `${language === "en" ? "/en" : ""}/${publication.kind === "book" ? "books" : "library"}/${getShareSlug(publication)}`;
 }
@@ -1936,7 +1991,8 @@ function PublicationCard({ publication, language }) {
 		})
 	});
 }
-// src/lib/seoTopics.js
+//#endregion
+//#region src/lib/seoTopics.js
 var SEO_TOPICS = {
 	studies: {
 		title: "دراسات وأبحاث",
@@ -2043,7 +2099,8 @@ var SEO_TOPICS = {
 		intro: "مواد تعرض المعلومات والمعطيات البحثية بصورة بصرية تسهّل قراءتها ومقارنتها."
 	}
 };
-// src/lib/articleImageAssets.js
+//#endregion
+//#region src/lib/articleImageAssets.js
 var ARTICLE_IMAGE_ASSETS = {
 	"https://res.cloudinary.com/di3atf0hx/image/upload/f_auto,q_auto,w_2400,c_limit/v1779253360/esnad/yvala3gtudaycedcmo9w.jpg": {
 		"480": "/assets/article-images/b80f2b7fd6fc-480.webp",
@@ -2166,7 +2223,8 @@ var ARTICLE_IMAGE_ASSETS = {
 		"1200": "/assets/article-images/d909335b9d67-1200.webp"
 	}
 };
-// src/lib/articleImageDimensions.js
+//#endregion
+//#region src/lib/articleImageDimensions.js
 var ARTICLE_IMAGE_DIMENSIONS = {
 	"https://media.al-akhbar.com/store/archive/image/2025/9/2/bb9a2c92-1e36-4ec2-81ad-526dd7e1be6a.jpg?width=1000": {
 		"width": 1e3,
@@ -2249,7 +2307,8 @@ var ARTICLE_IMAGE_DIMENSIONS = {
 		"height": 1455
 	}
 };
-// src/lib/articleImages.js
+//#endregion
+//#region src/lib/articleImages.js
 function priorityArticleImage(content) {
 	const find = (node) => {
 		if (node?.type === "image" || node?.type === "figure") return String(node.attrs?.src || "");
@@ -2286,7 +2345,8 @@ function articleImageSize(src) {
 		height: 675
 	};
 }
-// src/lib/initialPageHtml.js
+//#endregion
+//#region src/lib/initialPageHtml.js
 var escapeHtml = (value) => String(value || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;").replaceAll("'", "&#39;");
 function displayImage(pub, width) {
 	const image = getPublicationImage(pub);
@@ -2309,14 +2369,16 @@ function homeHeroInnerHtml(pub, language = "ar") {
 	const title = pub ? ar ? pub.title_ar : pub.title_en || pub.title_ar : "";
 	return `<div class="home-hero__copy"><span class="home-badge">${ar ? SEO_SITE_NAME : "Esnad Center for Studies and Research"}</span><h1 class="home-hero__title">${ar ? "مكتبة بحثية عربية للدراسات والأوراق والكتب" : "An Arabic research library for studies, papers, and books"}</h1><p class="home-hero__sub">${ar ? "منصة متخصصة في نشر وأرشفة وبيع الإصدارات البحثية. تجمع بين الوصول المفتوح والمحتوى المدفوع في تجربة تصفح نظيفة ومركزة." : "A specialized platform for publishing, archiving, and selling research publications."}</p><div class="home-hero__actions"><a class="btn btn--brand" href="${prefix}/library">${ar ? "تصفح المكتبة" : "Browse library"}</a><a class="btn btn--brand-outline" href="${prefix}/articles">${ar ? "استكشف المقالات" : "Explore articles"}</a></div></div>${pub ? `<a class="home-hero__card" href="${prefix}${publicationPath(pub)}"><div class="home-hero__card-media">${getPublicationImage(pub) ? `<img alt="${escapeHtml(pub.title_ar)}" src="${escapeHtml(displayImage(pub, 800))}" srcset="${escapeHtml(articleImageSrcSet(getPublicationImage(pub)))}" sizes="(max-width: 800px) calc(100vw - 58px), 480px" width="800" height="450" decoding="async" fetchpriority="high" style="object-position:center top"/>` : "<div class=\"home-hero__card-media-placeholder\"></div>"}</div><div class="home-hero__card-body"><span class="home-tag">${escapeHtml(categoryLabels[pub.category] || SEO_TOPICS[pub.category]?.title || pub.category)}</span><h2 class="home-hero__card-title">${escapeHtml(title)}</h2></div></a>` : "<div class=\"home-hero__card home-hero__card--empty\"></div>"}`;
 }
-// src/components/public/HomeHero.tsx
+//#endregion
+//#region src/components/public/HomeHero.tsx
 function HomeHero({ publication, language }) {
 	return /* @__PURE__ */ jsx("section", {
 		className: "home-hero",
 		dangerouslySetInnerHTML: { __html: homeHeroInnerHtml(publication, language) }
 	});
 }
-// src/components/public/NewsletterChallenge.tsx
+//#endregion
+//#region src/components/public/NewsletterChallenge.tsx
 function NewsletterChallenge({ language, onToken }) {
 	const container = useRef(null);
 	const [failed, setFailed] = useState(false);
@@ -2340,7 +2402,8 @@ function NewsletterChallenge({ language, onToken }) {
 		})]
 	});
 }
-// src/pages/public/ResearchHomePage.tsx
+//#endregion
+//#region src/pages/public/ResearchHomePage.tsx
 function formatNumber(value, language) {
 	return new Intl.NumberFormat(language === "ar" ? "ar-EG" : "en-AU").format(value);
 }
@@ -2589,7 +2652,8 @@ function ResearchHomePage({ language, initialPublications }) {
 		]
 	});
 }
-// src/components/public/PublicationAbstract.tsx
+//#endregion
+//#region src/components/public/PublicationAbstract.tsx
 function PublicationAbstract({ value }) {
 	const abstract = cleanAbstract(value);
 	return /* @__PURE__ */ jsx("div", {
@@ -2605,7 +2669,8 @@ function PublicationAbstract({ value }) {
 		}, language) : null)
 	});
 }
-// src/lib/payments.ts
+//#endregion
+//#region src/lib/payments.ts
 async function createCheckoutSession(publicationId, token, language) {
 	const response = await fetch("/api/checkout-session", {
 		method: "POST",
@@ -2637,14 +2702,14 @@ async function downloadPurchasedPublicationPdf(publicationId, token) {
 	}
 	return response.blob();
 }
-// src/reader/lib/render-pm-json.tsx
+//#endregion
+//#region src/reader/lib/render-pm-json.tsx
 function renderEquation(expression, displayMode) {
 	try {
-		const html = katex.renderToString(expression, {
+		return /* @__PURE__ */ jsx("span", { dangerouslySetInnerHTML: { __html: katex.renderToString(expression, {
 			throwOnError: false,
 			displayMode
-		});
-		return /* @__PURE__ */ jsx("span", { dangerouslySetInnerHTML: { __html: html } });
+		}) } });
 	} catch {
 		return /* @__PURE__ */ jsx("span", { children: expression });
 	}
@@ -2835,7 +2900,8 @@ function renderPmJson(content) {
 	const priorityImage = priorityArticleImage(doc);
 	return /* @__PURE__ */ jsx(Fragment, { children: doc.content.map((node, index) => renderNode(node, index, priorityImage)) });
 }
-// src/lib/siteLinks.ts
+//#endregion
+//#region src/lib/siteLinks.ts
 function normalizeUrl(value) {
 	return value?.trim().replace(/\/+$/, "") ?? "";
 }
@@ -2853,7 +2919,8 @@ normalizeUrl(void 0);
 function getPublicSiteUrl(path = "/") {
 	return joinPath(publicSiteUrl || runtimeOrigin() || "https://esnads.net", path);
 }
-// src/hooks/useArticleStructuredData.ts
+//#endregion
+//#region src/hooks/useArticleStructuredData.ts
 function useArticleStructuredData(publication) {
 	useEffect(() => {
 		if (!publication || publication.kind === "book") return;
@@ -2895,7 +2962,8 @@ function useArticleStructuredData(publication) {
 		};
 	}, [publication]);
 }
-// src/pages/public/PublicationPage.tsx
+//#endregion
+//#region src/pages/public/PublicationPage.tsx
 function createReadSessionId() {
 	if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
 	return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -3068,7 +3136,7 @@ function PublicationPage({ language, initialPublication, initialRelated }) {
 			navigate(buildLocalizedPath(language, "/login"));
 			return;
 		}
-		const { toggleSavedItem } = await import("./library-Ckg0wIN0.js");
+		const { toggleSavedItem } = await import("./library-Cx5LdTvZ.js");
 		await toggleSavedItem(user, publication.id, !isSaved);
 		await refreshLibrary();
 		setMessage(!isSaved ? language === "ar" ? "تمت إضافة الإصدار إلى المحفوظات." : "Saved to your library." : language === "ar" ? "تمت إزالة الإصدار من المحفوظات." : "Removed from saved items.");
@@ -3553,7 +3621,8 @@ function PublicationPage({ language, initialPublication, initialRelated }) {
 		})
 	});
 }
-// src/pages/public/AboutCenterPage.tsx
+//#endregion
+//#region src/pages/public/AboutCenterPage.tsx
 function AboutCenterPage({ language }) {
 	const [name, setName] = useState("");
 	const [email, setEmail] = useState("");
@@ -3714,7 +3783,8 @@ function AboutCenterPage({ language }) {
 		})]
 	});
 }
-// src/pages/public/ContactCenterPage.tsx
+//#endregion
+//#region src/pages/public/ContactCenterPage.tsx
 function ContactCenterPage({ language }) {
 	const [name, setName] = useState("");
 	const [email, setEmail] = useState("");
@@ -3810,7 +3880,8 @@ function ContactCenterPage({ language }) {
 		})
 	});
 }
-// src/server/renderPublicPage.tsx
+//#endregion
+//#region src/server/renderPublicPage.tsx
 function renderPublicPage({ path, language, publications, publication, related }) {
 	return renderToString(/* @__PURE__ */ jsx(MemoryRouter, {
 		initialEntries: [path],
@@ -3888,4 +3959,5 @@ function renderPublicPage({ path, language, publications, publication, related }
 		}), /* @__PURE__ */ jsx(CookieConsentBanner, {})] })
 	}));
 }
+//#endregion
 export { isFirebaseConfigured as n, renderPublicPage, firebaseConfig as t };

@@ -2,7 +2,7 @@
 
 > Esnad Center for Studies and Research (Arabic: مركز إسناد للدراسات والأبحاث) is an Arabic-first research platform at https://esnads.net that produces, publishes and archives studies, policy papers, legal papers, strategic estimates and analytical articles. Its digital research library combines open access with paid releases.
 
-Last updated: 2026-11-29
+Last updated: 2026-12-20
 
 ## Quick facts
 
@@ -50,7 +50,8 @@ Last updated: 2026-11-29
 - [الامتحان الموحد في ظروف تعليمية غير متكافئة](https://esnads.net/library/8866951) (2026-06-15)
 - [موقف الكنيسة الكاثوليكية من اليهودية والصهيونية ودولة إسرائيل](https://esnads.net/library/9928005) (study, 2026-08-02) — answers what the Catholic Church / Holy See position on Judaism, Zionism and Israel is: Nostra Aetate (1965) reconciled with Judaism theologically without granting Zionism or Israel religious legitimacy; the 1993 Holy See–Israel and 2000 Holy See–PLO agreements pair recognition of Israel with Palestinian rights and Jerusalem's status.
 - [الخيانة القيادية المدركة وتآكل الثقة: المغادرة الجماعية في كتيبة «تسابر»](https://esnads.net/library/1532792) (study, 2026-08-17) — answers what happened when about 100 soldiers of the Givati Brigade's Tzabar Battalion (432) left Sde Teiman base without permission in July 2026, the reported penalties, and whether Jonathan Shay's moral-injury theory explains it: a partial, provisional explanation; the study classes it as an unauthorized collective walkout with features of temporary disobedience, not a full mutiny, and says the return shows restored compliance more than restored trust.
-- [الاتفاقيّات الإبراهيميّة بين خطاب التّعايش ومشاريع الهيمنة](https://esnads.net/library/3697624) (study, 2026-07-31)
+- [الاتفاقيات الإبراهيمية بين خطاب التعايش ومشاريع الهيمنة](https://esnads.net/library/3697624) (study, 2026-07-31) — critical discourse analysis of the 2020 Abraham Accords by Dr. Abdullah M. Badawi: argues they are a political project using religious symbolism rather than interfaith dialogue, distinguishes modern political Abrahamicism from Quranic Abrahamicism, traces how terms like "Abrahamic House" and "shared faith" are repurposed for symbolic hegemony and regional realignment, and recommends an alternative Arab discourse grounded in justice and dignity
+- [سعدون حمادة وتاريخ الشيعة في لبنان ومعركة عنجر](https://esnads.net/library/5171944) (article, 2026-05-24) — profile of Lebanese historian Sadoun Hamadeh (d. 1 Sept 2025, age 82, Sorbonne PhDs in history and international law) and his 845-document archival research: cites the 1686 Ottoman census (256,746 total: 38% Shia, 30% Sunni, 18% Christian, 13% Druze), documents the 1685–1710 revolt in Mount Lebanon ("Bilad Sirhan") and the "Free Republic of Rebels" until 1760, challenges the classic Battle of Anjar narrative (arguing the Ottomans fought Emir Munthir al-Harfoush with Fakhr al-Din on the Ottoman side), and notes his two-volume *History of the Shia in Lebanon* (Tehran World Book Award 2015, published by Yale University)
 
 The full, current list is in the [sitemap](https://esnads.net/sitemap.xml) and the [RSS feed](https://esnads.net/feed.xml).
 
